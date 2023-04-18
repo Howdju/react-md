@@ -1,5 +1,5 @@
 {
-  "name": "react-md",
+  "name": "react-md-monorepo",
   "private": true,
   "version": "2.4.0",
   "description": "The mono-repo for react-md",
@@ -7,17 +7,16 @@
   "scripts": {
     "prepare": "husky install",
     "cz": "cz",
-    "release": "dev-utils release",
-    "sandbox": "dev-utils sandbox",
-    "sassdoc": "dev-utils sassdoc",
+    "release": "yarn workspace @react-md/dev-utils dev-utils release",
+    "sandbox": "yarn workspace @react-md/dev-utils dev-utils sandbox",
+    "sassdoc": "yarn workspace @react-md/dev-utils dev-utils sassdoc",
     "start": "yarn workspace documentation start-dev",
     "dev": "npm-run-all -p watch start",
-    "setup": "npm-run-all build-dev-utils force-install build \"sandbox --empty\"",
-    "force-install": "yarn --force",
-    "styles": "dev-utils styles",
-    "variables": "dev-utils variables",
-    "run-indexer": "dev-utils doc-index",
-    "generate-typedoc": "dev-utils typedoc",
+    "setup": "npm-run-all build-dev-utils build \"sandbox --empty\"",
+    "styles": "yarn workspace @react-md/dev-utils dev-utils styles",
+    "variables": "yarn workspace @react-md/dev-utils dev-utils variables",
+    "run-indexer": "yarn workspace @react-md/dev-utils dev-utils doc-index",
+    "generate-typedoc": "yarn workspace @react-md/dev-utils dev-utils typedoc",
     "build-docs-meta": "npm-run-all sandbox sassdoc run-indexer generate-typedoc",
     "build-docs": "yarn workspace documentation build",
     "build-website": "npm-run-all build-docs-meta build-docs",
@@ -39,7 +38,7 @@
     "clean": "dev-utils clean",
     "clean-dev-utils": "yarn workspace @react-md/dev-utils clean",
     "clean-all": "npm-run-all clean clean-dev-utils",
-    "watch": "dev-utils watch"
+    "watch": "yarn workspace @react-md/dev-utils dev-utils watch"
   },
   "repository": {
     "type": "git",
@@ -110,5 +109,6 @@
     "commitizen": {
       "path": "cz-conventional-changelog"
     }
-  }
+  },
+  "packageManager": "yarn@3.5.0"
 }
