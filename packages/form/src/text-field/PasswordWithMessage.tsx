@@ -45,13 +45,15 @@ export const PasswordWithMessage = forwardRef<
   HTMLInputElement,
   PasswordWithMessageProps
 >(function PasswordWithMessage(
-  { messageProps, messageContainerProps, ...props },
+  { messageProps, messageContainerProps, value, maxLength, ...props },
   ref
 ): ReactElement {
+  const length = maxLength ? (value ? value.length : 0) : undefined;
+  const messageId = messageProps?.id ?? props.id + "-message";
   return (
     <FormMessageContainer
       {...messageContainerProps}
-      messageProps={messageProps}
+      messageProps={{ ...messageProps, id: messageId, length, maxLength }}
     >
       <Password {...props} ref={ref} />
     </FormMessageContainer>

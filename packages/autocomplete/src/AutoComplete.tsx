@@ -4,7 +4,7 @@ import {
   isListboxOptionProps,
   ListboxOptionProps,
   Option,
-  TextField,
+  TextAreaWithMessage,
 } from "@react-md/form";
 import { List } from "@react-md/list";
 import { ScaleTransition } from "@react-md/transition";
@@ -33,7 +33,7 @@ const EMPTY_LIST: string[] = [];
  * An AutoComplete is an accessible combobox widget that allows for real-time
  * suggestions as the user types.
  */
-export const AutoComplete = forwardRef<HTMLInputElement, AutoCompleteProps>(
+export const AutoComplete = forwardRef<HTMLTextAreaElement, AutoCompleteProps>(
   function AutoComplete(
     {
       autoComplete = "list",
@@ -149,7 +149,7 @@ export const AutoComplete = forwardRef<HTMLInputElement, AutoCompleteProps>(
 
     return (
       <>
-        <TextField
+        <TextAreaWithMessage
           {...props}
           aria-autocomplete={autoComplete}
           aria-controls={comboboxId}
@@ -281,8 +281,8 @@ if (process.env.NODE_ENV !== "production") {
       closeOnScroll: PropTypes.bool,
       style: PropTypes.object,
       className: PropTypes.string,
-      inputStyle: PropTypes.object,
-      inputClassName: PropTypes.string,
+      areaStyle: PropTypes.object,
+      areaClassName: PropTypes.string,
       labelStyle: PropTypes.object,
       labelClassName: PropTypes.string,
       label: PropTypes.node,

@@ -16,6 +16,15 @@ packages/*/*.tsbuildinfo
 /packages/material-icons/temp
 !/packages/documentation/types
 
+# Include the built files that we want to customize so that we can install from Github
+!/packages/autocomplete/es
+!/packages/autocomplete/lib
+!/packages/autocomplete/types
+!/packages/form/es
+!/packages/form/lib
+!/packages/form/types
+!/packages/form/dist
+
 # Documentation ignores since .gitignore in child directories isn't picked up by
 # ag
 /packages/documentation/.next
