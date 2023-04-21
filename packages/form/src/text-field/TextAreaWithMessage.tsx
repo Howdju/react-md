@@ -39,15 +39,17 @@ export const TextAreaWithMessage = forwardRef<
   HTMLTextAreaElement,
   TextAreaWithMessageProps
 >(function TextAreaWithMessage(
-  { messageProps, messageContainerProps, ...props },
+  { messageProps, messageContainerProps, maxLength, value, ...props },
   ref
 ): ReactElement {
+  const length = maxLength ? (value ? value.length : 0) : undefined;
+  const messageId = messageProps?.id ?? props.id + "-message";
   return (
     <FormMessageContainer
       {...messageContainerProps}
-      messageProps={messageProps}
+      messageProps={{ ...messageProps, id: messageId, length, maxLength }}
     >
-      <TextArea {...props} ref={ref} />
+      <TextArea {...props} value={value} maxLength={maxLength} ref={ref} />
     </FormMessageContainer>
   );
 });

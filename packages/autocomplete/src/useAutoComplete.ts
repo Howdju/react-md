@@ -33,7 +33,7 @@ import {
 import { getFilterFunction } from "./utils";
 
 type EventHandlers = Pick<
-  HTMLAttributes<HTMLInputElement>,
+  HTMLAttributes<HTMLTextAreaElement>,
   "onBlur" | "onFocus" | "onChange" | "onClick" | "onKeyDown"
 >;
 
@@ -63,14 +63,14 @@ export interface AutoCompleteOptions
     AutoCompleteListboxPositionOptions {
   isListAutocomplete: boolean;
   isInlineAutocomplete: boolean;
-  forwardedRef?: Ref<HTMLInputElement>;
+  forwardedRef?: Ref<HTMLTextAreaElement>;
   suggestionsId: string;
   propValue?: string;
   defaultValue?: string;
 }
 
 export interface AutoCompleteReturnValue {
-  ref: (instance: HTMLInputElement | null) => void;
+  ref: (instance: HTMLTextAreaElement | null) => void;
   match: string;
   value: string;
   visible: boolean;
@@ -78,11 +78,11 @@ export interface AutoCompleteReturnValue {
   itemRefs: ItemRefList<HTMLLIElement>;
   filteredData: readonly AutoCompleteData[];
   listboxRef: MutableRefObject<ListElement | null>;
-  handleBlur: FocusEventHandler<HTMLInputElement>;
-  handleFocus: FocusEventHandler<HTMLInputElement>;
-  handleClick: MouseEventHandler<HTMLInputElement>;
-  handleChange: ChangeEventHandler<HTMLInputElement>;
-  handleKeyDown: KeyboardEventHandler<HTMLInputElement>;
+  handleBlur: FocusEventHandler<HTMLTextAreaElement>;
+  handleFocus: FocusEventHandler<HTMLTextAreaElement>;
+  handleClick: MouseEventHandler<HTMLTextAreaElement>;
+  handleChange: ChangeEventHandler<HTMLTextAreaElement>;
+  handleKeyDown: KeyboardEventHandler<HTMLTextAreaElement>;
   handleAutoComplete: (index: number) => void;
   fixedStyle: CSSProperties | undefined;
   transitionHooks: Required<TransitionHooks>;
@@ -213,7 +213,7 @@ export function useAutoComplete({
   const autocompleted = useRef(false);
 
   const handleChange = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
+    (event: React.ChangeEvent<HTMLTextAreaElement>) => {
       if (onChange) {
         onChange(event);
       }
@@ -230,7 +230,7 @@ export function useAutoComplete({
 
   const focused = useRef(false);
   const handleBlur = useCallback(
-    (event: React.FocusEvent<HTMLInputElement>) => {
+    (event: React.FocusEvent<HTMLTextAreaElement>) => {
       if (onBlur) {
         onBlur(event);
       }
@@ -240,7 +240,7 @@ export function useAutoComplete({
     [onBlur]
   );
   const handleFocus = useCallback(
-    (event: React.FocusEvent<HTMLInputElement>) => {
+    (event: React.FocusEvent<HTMLTextAreaElement>) => {
       if (onFocus) {
         onFocus(event);
       }
@@ -257,7 +257,7 @@ export function useAutoComplete({
     [filteredData, isListAutocomplete, onFocus, show, disableShowOnFocus]
   );
   const handleClick = useCallback(
-    (event: React.MouseEvent<HTMLInputElement>) => {
+    (event: React.MouseEvent<HTMLTextAreaElement>) => {
       if (onClick) {
         onClick(event);
       }
@@ -317,7 +317,7 @@ export function useAutoComplete({
     setFocusedIndex,
   } = useActiveDescendantMovement<
     AutoCompleteData,
-    HTMLInputElement,
+    HTMLTextAreaElement,
     HTMLLIElement
   >({
     ...MovementPresets.VERTICAL_COMBOBOX,
@@ -349,10 +349,6 @@ export function useAutoComplete({
       }));
     },
     onKeyDown(event) {
-      if (onKeyDown) {
-        onKeyDown(event);
-      }
-
       const input = event.currentTarget;
       switch (event.key) {
         case "ArrowDown":
@@ -409,6 +405,10 @@ export function useAutoComplete({
           }
           break;
         // no default
+      }
+      // Comes after handling so that handlers see prevented defaults.
+      if (onKeyDown) {
+        onKeyDown(event);
       }
     },
   });

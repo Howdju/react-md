@@ -1,5 +1,5 @@
 import { CSSProperties, ReactNode } from "react";
-import { ListboxOptionProps, TextFieldProps } from "@react-md/form";
+import { ListboxOptionProps, TextAreaWithMessageProps } from "@react-md/form";
 import { RenderConditionalPortalProps } from "@react-md/portal";
 import { OptionalFixedPositionOptions } from "@react-md/transition";
 import { CaseInsensitiveOptions, PositionWidth } from "@react-md/utils";
@@ -134,7 +134,7 @@ export interface AutoCompleteListboxPositionOptions
 }
 
 export interface AutoCompleteProps
-  extends Omit<TextFieldProps, "type">,
+  extends Omit<TextAreaWithMessageProps, "type">,
     RenderConditionalPortalProps,
     AutoCompleteListboxPositionOptions {
   /**

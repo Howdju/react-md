@@ -91,12 +91,12 @@ export interface FormMessageInputLengthCounterProps {
   /**
    * The current length of the value in the related text field.
    */
-  length: number;
+  length?: number;
 
   /**
    * The max length allowed for the value in the related text field.
    */
-  maxLength: number;
+  maxLength?: number;
 
   /**
    * An optional style to apply to the counter wrapper element.

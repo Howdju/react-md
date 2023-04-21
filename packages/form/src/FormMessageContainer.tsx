@@ -2,10 +2,10 @@ import React, { forwardRef, HTMLAttributes, ReactElement } from "react";
 import cn from "classnames";
 import { PropsWithRef } from "@react-md/utils";
 
-import { FormMessage, FormMessageProps } from "./FormMessage";
+import { FormMessage, FormMessageWithCounterProps } from "./FormMessage";
 
 type DivAttributes = HTMLAttributes<HTMLDivElement>;
-type MessageProps = PropsWithRef<FormMessageProps, HTMLDivElement>;
+type MessageProps = PropsWithRef<FormMessageWithCounterProps, HTMLDivElement>;
 type MessageContainerProps = PropsWithRef<DivAttributes, HTMLDivElement>;
 
 /**
@@ -21,7 +21,7 @@ export type FieldMessageContainerExtension<P> = P & {
    * component, these props are optional. It kind of eliminates the whole
    * purpose of this component though.
    */
-  messageProps?: MessageProps;
+  messageProps?: Omit<MessageProps, "id"> & { id?: string };
 
   /**
    * Any props (and an optional ref) to provide to the `<div>` surrounding the
